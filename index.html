@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -32,7 +32,7 @@
   --c2:#7fd3a0; --c2s:#183427; --c3:#f0ac6e; --c3s:#3a2716; color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;word-break:keep-all;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:860px;margin:0 auto;padding-block:28px 64px}
 
@@ -107,6 +107,10 @@ details[open] summary::after{content:" 접기"}
 .body p{color:var(--ink);margin:0 0 8px}
 .body ol,.body ul{margin:0 0 8px;padding-left:20px}
 .body a{color:var(--k)}
+.prompt{position:relative;margin:4px 0 14px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--k);border-radius:8px;max-width:100%}
+.prompt pre{margin:0;padding:38px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 var(--body);color:var(--ink)}
+.copy{position:absolute;top:8px;right:8px;font:600 12px var(--body);color:var(--k);background:var(--card);border:1px solid currentColor;border-radius:6px;padding:3px 10px;cursor:pointer}
+.copy:hover{background:var(--ks)}
 
 .empty{color:var(--muted);margin-top:30px}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
@@ -229,7 +233,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--c0);outline-offs
       </div>
       <datalist id="tools"><option value="HTML"><option value="Firebase"><option value="Apps Script"><option value="React"><option value="Three.js"></datalist>
       <label class="field" id="bodyField"><span>본문</span>
-        <textarea id="f-body" placeholder="빈 줄로 문단을 나눠요.&#10;- 로 시작하면 점 목록&#10;1. 로 시작하면 번호 목록&#10;**굵게** 쓰면 굵은 글씨"></textarea>
+        <textarea id="f-body" placeholder="빈 줄로 문단을 나눠요.&#10;- 로 시작하면 점 목록&#10;1. 로 시작하면 번호 목록&#10;**굵게** 쓰면 굵은 글씨&#10;``` 로 앞뒤를 감싸면 복사 버튼이 붙은 프롬프트 상자"></textarea>
         <small>주소(https://…)를 그대로 쓰면 자동으로 링크가 돼요.</small>
       </label>
       <div class="field">
@@ -310,6 +314,7 @@ const DEFAULT_SETTINGS = {
 };
 
 const SAMPLES = [
+  {"kind": "note", "date": "2026-12-06", "subject": "국어", "title": "단원별 국어 학습지 허브 만드는 프롬프트", "desc": "흩어진 국어 활동 웹앱을 학기·단원·활동 유형으로 찾는 허브와, 그 안에 넣을 태블릿용 활동지 앱을 만드는 프롬프트 두 개.", "tags": ["프롬프트", "학습지", "허브", "Firebase"], "url": "https://wooni-teacher.github.io/2026-5th-Korean/", "body": "**언제 쓰나**\n단원마다 만든 활동 웹앱이 늘어나서 주소를 찾기 힘들어질 때 씁니다. 학생은 허브 한 곳만 즐겨찾기하면 되고, 선생님은 새 활동이 생길 때 목록에 한 덩어리만 더하면 돼요. 프롬프트는 두 개예요. 하나는 허브, 하나는 허브에 넣을 활동지 앱입니다. 대괄호 [ ] 부분만 바꿔서 쓰세요.\n\n**프롬프트 1. 허브 페이지**\n\n```\n초등학교 [5]학년 [국어] 수업용 웹앱들을 한곳에서 찾는 '학습지 허브' 페이지를 HTML 파일 하나로 만들어 줘.\n\n- 학생은 안드로이드 태블릿으로 들어와요. 글자는 크게, 버튼은 손가락으로 누르기 쉽게 해 줘.\n- 맨 위에 검색창, 그 아래에 [학기] · [단원] · [활동 유형: 글쓰기 / 퀴즈·활동 / 역할극 / 학습자료] 필터를 넣어 줘.\n- 활동은 카드로 보여 줘. 카드에는 아이콘, 단원·차시, 제목, 두 줄 설명, 실시간 저장 여부 표시를 넣어 줘.\n- 활동 목록은 코드 맨 위 APPS 배열 하나에 모아서, 내가 새 활동을 한 덩어리만 복사해 붙이면 되게 해 줘.\n  각 항목: id, 학기, 단원 이름, 차시, 순서, 제목, 설명, 파일 주소, 활동 유형, 검색어\n- 같은 단원 안에서는 차시 순서대로 보여 줘.\n- 학교 이름과 학생 이름은 화면 어디에도 넣지 마.\n- GitHub Pages에 올릴 거라서 각 활동 파일은 같은 폴더의 상대 경로로 연결해 줘.\n```\n\n**프롬프트 2. 허브에 넣을 활동지 앱**\n\n```\n[5-2 국어(가) 3단원 '표준어와 방언' 114~117쪽] 학습지를 태블릿용 웹앱으로 만들어 줘. 학습지 내용은 맨 아래에 붙일게.\n\n- 학생은 이름 대신 [번호]를 눌러 들어와요. (개인정보 보호)\n- 태블릿 타자가 힘드니까 쓰기는 꼭 필요한 곳에만 두고, 나머지는 고르기·누르기로 해 줘.\n- 답은 Firebase Realtime Database에 저장해 줘. 저장 경로는 [단원 id]/[학생 번호]처럼 단원별로 나눠 줘.\n- 선생님 화면을 따로 만들어서 반 전체 제출 현황과 답을 실시간으로 볼 수 있게 해 줘.\n- 친구 의견을 함께 보는 화면이 있으면 번호만 보이게 해 줘.\n- 다 만들면, 허브의 APPS 배열에 넣을 항목도 같이 적어 줘.\n\n[학습지 내용 붙여 넣기]\n[firebaseConfig 붙여 넣기]\n```\n\n**이렇게 덧붙이면 더 좋아져요**\n- 화면이 복잡할 때: \"한 화면에 한 문항씩, 다음 버튼으로 넘어가게 해 줘.\"\n- 수업 중 새로고침 대비: \"같은 번호로 다시 들어오면 쓰던 답을 불러와 줘.\"\n- 단원이 늘어날 때: \"Firebase 규칙을 $unit 와일드카드로 일반화해서, 새 단원을 만들 때마다 규칙을 다시 안 써도 되게 해 줘.\"\n- 답안지처럼 학생에게 숨길 자료: \"이 페이지는 선생님만 볼 수 있게 막아 줘.\"\n\n**주의할 점**\n- 비밀번호를 코드 안에 그대로 적으면 페이지 소스를 열어 볼 수 있어요. 답안지처럼 정말 숨겨야 하는 건 Firebase 규칙이나 로그인으로 막아 달라고 하세요.\n- 공개 사이트에 올릴 때는 교과서 지문·그림을 그대로 옮긴 부분이 없는지 한 번 살펴보세요.\n- 같은 프롬프트라도 AI마다, 할 때마다 결과가 조금씩 달라요. 받은 파일은 수업 전에 태블릿 한 대로 먼저 열어 보세요."},
   {kind:"app", date:"2026-11-06", subject:"실과", title:"실과 AI 튜터봇", desc:"6학년 실과 시간에 묻고 답하는 AI 튜터 챗봇.", grade:"6학년", tool:"Apps Script", tags:["AI","챗봇"], url:""},
   {kind:"app", date:"2026-11-04", subject:"실과", title:"과목별 단어봇", desc:"동료 선생님 요청으로 만든 6학년 과목별 단어 검색 도구.", grade:"6학년", tool:"Apps Script", tags:["검색","동료와 함께"], url:""},
   {kind:"note", date:"2026-11-03", subject:"만들기", title:"Apps Script로 챗봇을 만들 때 먼저 정해 둔 세 가지", desc:"수업용 챗봇은 기능보다 '무엇을 안 할지'를 먼저 정해야 했다.", tags:["AI","챗봇"], url:"",
@@ -437,7 +442,11 @@ function renderList(){
 }
 function bodyHtml(t){
   const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
-  return String(t||"").trim().split(/\n\s*\n/).map(block=>{
+  const boxes=[];
+  const src=String(t||"").replace(/\r/g,"").replace(/```[^\n]*\n?([\s\S]*?)```/g,(_,c)=>{boxes.push(c.replace(/^\n+|\n+$/g,""));return "\n\n\u0000P"+(boxes.length-1)+"\u0000\n\n"});
+  return src.trim().split(/\n\s*\n/).map(block=>{
+    const m=block.trim().match(/^\u0000P(\d+)\u0000$/);
+    if(m) return `<div class="prompt"><button type="button" class="copy">복사</button><pre>${esc(boxes[+m[1]])}</pre></div>`;
     const lines=block.split("\n").filter(l=>l.trim());
     if(lines.length&&lines.every(l=>/^\s*[-•]\s+/.test(l))) return "<ul>"+lines.map(l=>"<li>"+inline(l.replace(/^\s*[-•]\s+/,""))+"</li>").join("")+"</ul>";
     if(lines.length&&lines.every(l=>/^\s*\d+[.)]\s+/.test(l))) return "<ol>"+lines.map(l=>"<li>"+inline(l.replace(/^\s*\d+[.)]\s+/,""))+"</li>").join("")+"</ol>";
@@ -602,7 +611,14 @@ $("#filters").addEventListener("click",e=>{
   try{localStorage.setItem("dk-filter",JSON.stringify(state))}catch(e){}
   render();
 });
-$("#list").addEventListener("click",e=>{
+$("#list").addEventListener("click",async e=>{
+  const cp=e.target.closest(".copy");
+  if(cp){
+    const pre=cp.nextElementSibling, text=pre.textContent;
+    try{ await navigator.clipboard.writeText(text); cp.textContent="복사됨"; toast("프롬프트를 복사했어요"); }
+    catch(err){ const r=document.createRange(); r.selectNodeContents(pre); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent="선택됨"; toast("선택됐어요. Ctrl+C로 복사해 주세요"); }
+    setTimeout(()=>cp.textContent="복사",1800); return;
+  }
   const b=e.target.closest("[data-edit]"); if(b) openEditor(records.find(r=>r.id===b.dataset.edit));
 });
 document.addEventListener("click",async e=>{
